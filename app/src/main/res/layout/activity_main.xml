@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Pantalla principal construida con ConstraintLayout.
+    Cada vista tiene al menos una restricción horizontal y una vertical,
+    de modo que se posiciona de forma ordenada en cualquier tamaño de pantalla.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <!-- Imagen / logo del restaurante -->
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:contentDescription="@string/logo_descripcion"
+        android:src="@mipmap/ic_launcher"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/titulo_app"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/imgLogo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ================= PLATILLO 1: PASTEL DE CHOCLO ================= -->
+    <TextView
+        android:id="@+id/tvNombrePastel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/nombre_pastel"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/tvTitulo"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/etCantidadPastel" />
+
+    <TextView
+        android:id="@+id/tvPrecioPastel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/precio_pastel"
+        app:layout_constraintTop_toBottomOf="@id/tvNombrePastel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/etCantidadPastel" />
+
+    <EditText
+        android:id="@+id/etCantidadPastel"
+        android:layout_width="70dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_cantidad"
+        android:importantForAutofill="no"
+        android:inputType="number"
+        app:layout_constraintTop_toTopOf="@id/tvNombrePastel"
+        app:layout_constraintBottom_toBottomOf="@id/tvPrecioPastel"
+        app:layout_constraintEnd_toStartOf="@id/tvSubtotalPastel" />
+
+    <TextView
+        android:id="@+id/tvSubtotalPastel"
+        android:layout_width="90dp"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:text="@string/monto_cero"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="@id/etCantidadPastel"
+        app:layout_constraintBottom_toBottomOf="@id/etCantidadPastel"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ================= PLATILLO 2: CAZUELA ================= -->
+    <TextView
+        android:id="@+id/tvNombreCazuela"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/nombre_cazuela"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/tvPrecioPastel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/etCantidadCazuela" />
+
+    <TextView
+        android:id="@+id/tvPrecioCazuela"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/precio_cazuela"
+        app:layout_constraintTop_toBottomOf="@id/tvNombreCazuela"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/etCantidadCazuela" />
+
+    <EditText
+        android:id="@+id/etCantidadCazuela"
+        android:layout_width="70dp"
+        android:layout_height="wrap_content"
+        android:hint="@string/hint_cantidad"
+        android:importantForAutofill="no"
+        android:inputType="number"
+        app:layout_constraintTop_toTopOf="@id/tvNombreCazuela"
+        app:layout_constraintBottom_toBottomOf="@id/tvPrecioCazuela"
+        app:layout_constraintEnd_toStartOf="@id/tvSubtotalCazuela" />
+
+    <TextView
+        android:id="@+id/tvSubtotalCazuela"
+        android:layout_width="90dp"
+        android:layout_height="wrap_content"
+        android:gravity="end"
+        android:text="@string/monto_cero"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="@id/etCantidadCazuela"
+        app:layout_constraintBottom_toBottomOf="@id/etCantidadCazuela"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ================= SWITCH DE PROPINA ================= -->
+    <Switch
+        android:id="@+id/switchPropina"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="28dp"
+        android:text="@string/incluir_propina"
+        app:layout_constraintTop_toBottomOf="@id/tvPrecioCazuela"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- ================= TOTALES ================= -->
+    <TextView
+        android:id="@+id/lblTotalSinPropina"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/label_total_sin_propina"
+        app:layout_constraintTop_toBottomOf="@id/switchPropina"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTotalSinPropina"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/monto_cero"
+        app:layout_constraintTop_toTopOf="@id/lblTotalSinPropina"
+        app:layout_constraintBottom_toBottomOf="@id/lblTotalSinPropina"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/lblMontoPropina"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/label_propina"
+        app:layout_constraintTop_toBottomOf="@id/lblTotalSinPropina"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvMontoPropina"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/monto_cero"
+        app:layout_constraintTop_toTopOf="@id/lblMontoPropina"
+        app:layout_constraintBottom_toBottomOf="@id/lblMontoPropina"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/lblTotalConPropina"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/label_total_final"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/lblMontoPropina"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTotalConPropina"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/monto_cero"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toTopOf="@id/lblTotalConPropina"
+        app:layout_constraintBottom_toBottomOf="@id/lblTotalConPropina"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

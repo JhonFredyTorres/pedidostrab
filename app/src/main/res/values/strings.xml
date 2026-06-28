@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Todos los textos de la interfaz se centralizan aquí (buena práctica de Android).
+    Así evitamos textos "quemados" en el XML y facilitamos traducciones futuras.
+-->
+<resources>
+    <string name="app_name">Restaurante Pedidos</string>
+    <string name="titulo_app">Toma de Pedidos</string>
+    <string name="logo_descripcion">Logo del restaurante</string>
+
+    <!-- Platillos -->
+    <string name="nombre_pastel">Pastel de Choclo</string>
+    <string name="precio_pastel">$15.00 c/u</string>
+    <string name="nombre_cazuela">Cazuela</string>
+    <string name="precio_cazuela">$10.00 c/u</string>
+
+    <!-- Campos y montos -->
+    <string name="hint_cantidad">0</string>
+    <string name="monto_cero">$0.00</string>
+    <string name="incluir_propina">Incluir propina (10%%)</string>
+
+    <!-- Etiquetas de los totales -->
+    <string name="label_total_sin_propina">Total sin propina:</string>
+    <string name="label_propina">Propina:</string>
+    <string name="label_total_final">Total a pagar:</string>
+</resources>

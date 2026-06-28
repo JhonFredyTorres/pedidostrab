@@ -1,0 +1,73 @@
+====================================================================
+ PROYECTO COMPLETO - App Toma de Pedidos (Kotlin / Android)
+ Programación II
+====================================================================
+
+Este SÍ es un proyecto completo de Android Studio. No tienes que crear
+nada ni pegar archivos: solo ábrelo.
+
+--------------------------------------------------------------------
+CÓMO ABRIRLO
+--------------------------------------------------------------------
+1. Descomprime el ZIP en una carpeta (por ejemplo en tu Escritorio).
+2. Abre Android Studio.
+3. File  ->  Open...  ->  selecciona la carpeta "RestaurantePedidos"
+   (la que contiene el archivo "settings.gradle").
+4. Espera a que termine el "Gradle Sync" (barra de abajo). La primera
+   vez descarga dependencias, puede tardar unos minutos.
+5. Presiona "Run" (triángulo verde) con un emulador o un celular
+   conectado.
+
+--------------------------------------------------------------------
+SI ANDROID STUDIO PIDE ACTUALIZAR ALGO
+--------------------------------------------------------------------
+Este proyecto usa:
+   - Gradle 8.7
+   - Android Gradle Plugin (AGP) 8.6.1
+   - Kotlin 1.9.24
+   - compileSdk / targetSdk = 34   (Android 14)
+   - minSdk = 24                    (Android 7.0 en adelante)
+
+Si tu Android Studio es más nuevo y te ofrece "Upgrade", acepta:
+son uno o dos clics y se actualiza solo. Si te falta el SDK 34, te
+aparecerá un enlace para instalarlo (acéptalo).
+
+NOTA: el archivo "local.properties" NO viene incluido a propósito,
+porque guarda la ruta del SDK de TU computador. Android Studio lo
+crea solo al abrir el proyecto.
+
+--------------------------------------------------------------------
+ESTRUCTURA (dónde está cada cosa)
+--------------------------------------------------------------------
+app/src/main/java/com/example/restaurante/
+    MainActivity.kt            -> la pantalla y los eventos
+    model/Platillo.kt          -> platillo del menú
+    model/LineaPedido.kt       -> platillo + cantidad (subtotal)
+    model/Pedido.kt            -> lista de líneas + cálculos y propina
+
+app/src/main/res/
+    layout/activity_main.xml   -> diseño con ConstraintLayout
+    values/strings.xml         -> textos
+    values/colors.xml          -> colores
+    values/themes.xml          -> tema de la app
+    mipmap-*/                  -> íconos de la app
+
+--------------------------------------------------------------------
+ANTES DE ENTREGAR
+--------------------------------------------------------------------
+1. Corre la app y toma 3 capturas (pantallazos) para el informe Word.
+2. Build  ->  Clean Project   (deja el proyecto limpio).
+3. Sube el proyecto SIN comprimir, o súbelo a GitHub (público) y pon
+   el enlace en el informe.
+
+--------------------------------------------------------------------
+SUBIRLO A GITHUB (opcional, recomendado por la pauta)
+--------------------------------------------------------------------
+Ya incluí un archivo .gitignore para que no subas archivos basura.
+   git init
+   git add .
+   git commit -m "App toma de pedidos - Taller 1"
+   git branch -M main
+   git remote add origin <URL-de-tu-repositorio>
+   git push -u origin main
+Verifica que el repositorio quede PÚBLICO.
